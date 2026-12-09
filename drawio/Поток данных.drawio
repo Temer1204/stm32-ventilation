@@ -1,0 +1,203 @@
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="scheme4" name="Потоки данных">
+    <mxGraphModel dx="1569" dy="1043" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1245" pageHeight="2215" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n_sens" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=0;rounded=0;strokeColor=#333333;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=17;align=center;verticalAlign=middle;spacing=5;" value="Сигнал температуры&#xa;Вход PA0" vertex="1">
+          <mxGeometry height="80" width="220" x="30" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="n_adc" parent="1" style="whiteSpace=wrap;html=0;rounded=0;strokeColor=#333333;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=17;align=center;verticalAlign=middle;spacing=5;" value="АЦП (ADC1)&#xa;12 бит, два канала" vertex="1">
+          <mxGeometry height="75" width="240" x="145" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="n_pot" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=0;rounded=0;strokeColor=#333333;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=17;align=center;verticalAlign=middle;spacing=5;" value="Ручка настройки&#xa;Вход PA4" vertex="1">
+          <mxGeometry height="80" width="210" x="280" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="n_timer" parent="1" style="whiteSpace=wrap;html=0;rounded=0;strokeColor=#333333;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=17;align=center;verticalAlign=middle;spacing=5;" value="Таймер измерений&#xa;TIM2, 5 Гц" vertex="1">
+          <mxGeometry height="80" width="230" x="980" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="n_time" parent="1" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;whiteSpace=wrap;html=0;rounded=0;strokeColor=#333333;strokeWidth=1.5;fillColor=#f1f3f5;fontColor=#000000;fontFamily=Arial;fontSize=17;align=center;verticalAlign=middle;spacing=5;" value="Счётчик времени [3]&#xa;Шаг 200 мс&#xa;time_ticks" vertex="1">
+          <mxGeometry height="110" width="240" x="970" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="n_dma" parent="1" style="whiteSpace=wrap;html=0;rounded=0;strokeColor=#333333;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=17;align=center;verticalAlign=middle;spacing=5;" value="Автоматический перенос&#xa;кодов АЦП (DMA2)" vertex="1">
+          <mxGeometry height="75" width="240" x="145" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="n_buf" parent="1" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;whiteSpace=wrap;html=0;rounded=0;strokeColor=#333333;strokeWidth=1.5;fillColor=#f1f3f5;fontColor=#000000;fontFamily=Arial;fontSize=17;align=center;verticalAlign=middle;spacing=5;" value="Коды АЦП [1]&#xa;Датчик — adc_values[0]&#xa;Ручка — adc_values[1]" vertex="1">
+          <mxGeometry height="130" width="340" x="95" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="n_temp" parent="1" style="whiteSpace=wrap;html=0;rounded=0;strokeColor=#333333;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=17;align=center;verticalAlign=middle;spacing=5;" value="Пересчёт кода АЦП&#xa;в условную температуру [2]&#xa;temperature" vertex="1">
+          <mxGeometry height="90" width="280" x="40" y="725" as="geometry" />
+        </mxCell>
+        <mxCell id="n_set" parent="1" style="whiteSpace=wrap;html=0;rounded=0;strokeColor=#333333;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=17;align=center;verticalAlign=middle;spacing=5;" value="Настройка параметров&#xa;с подхватом ручки [5, 6]" vertex="1">
+          <mxGeometry height="90" width="360" x="470" y="725" as="geometry" />
+        </mxCell>
+        <mxCell id="n_ctrl" parent="1" style="whiteSpace=wrap;html=0;rounded=0;strokeColor=#333333;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=17;align=center;verticalAlign=middle;spacing=5;" value="Алгоритм управления вентиляцией&#xa;Выбор скорости по текущему режиму [3, 5, 6, 7]" vertex="1">
+          <mxGeometry height="90" width="440" x="400" y="1160" as="geometry" />
+        </mxCell>
+        <mxCell id="n_par" parent="1" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;whiteSpace=wrap;html=0;rounded=0;strokeColor=#333333;strokeWidth=1.5;fillColor=#f1f3f5;fontColor=#000000;fontFamily=Arial;fontSize=16;align=center;verticalAlign=middle;spacing=5;" value="Параметры структуры LAB1 [6]&#xa;(начальные значения)&#xa;Нижний порог — temperature_min&#xa;Средний порог — temperature_mid &#xa;Верхний порог — temperature_max &#xa;Задержка — Zaderzha_pered_zamdleniyem&#xa;Расчётный ШИМ — PWM_mode&#xa;Постоянный ШИМ — fixed_PWM &#xa;Экономичный ШИМ — Min_skorost_mode_3" vertex="1">
+          <mxGeometry height="240" width="420" x="440" y="865" as="geometry" />
+        </mxCell>
+        <mxCell id="n_btn" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=0;rounded=0;strokeColor=#333333;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=17;align=center;verticalAlign=middle;spacing=5;" value="Кнопки управления&#xa;SB1 и SB2" vertex="1">
+          <mxGeometry height="80" width="220" x="530" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="n_ext" parent="1" style="whiteSpace=wrap;html=0;rounded=0;strokeColor=#333333;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=17;align=center;verticalAlign=middle;spacing=5;" value="Обработка нажатий и&#xa;защита от дребезга (EXTI) [4, 5]" vertex="1">
+          <mxGeometry height="75" width="340" x="570" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="n_tick" parent="1" style="whiteSpace=wrap;html=0;rounded=0;strokeColor=#333333;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=17;align=center;verticalAlign=middle;spacing=5;" value="Системный таймер&#xa;SysTick, 1 мс" vertex="1">
+          <mxGeometry height="80" width="170" x="760" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="n_state" parent="1" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;whiteSpace=wrap;html=0;rounded=0;strokeColor=#333333;strokeWidth=1.5;fillColor=#f1f3f5;fontColor=#000000;fontFamily=Arial;fontSize=17;align=center;verticalAlign=middle;spacing=5;" value="Состояние системы [5]&#xa;Режим — current_mode&#xa;Разрешение — switch_state&#xa;Настройка — current_peremen&#xa;Подхват — podhvat" vertex="1">
+          <mxGeometry height="130" width="380" x="550" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="n_pwm" parent="1" style="whiteSpace=wrap;html=0;rounded=0;strokeColor=#333333;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=17;align=center;verticalAlign=middle;spacing=5;" value="Формирование ШИМ [7]&#xa;TIM3, PA6 (10 кГц)&#xa;TIM3-&gt;CCR1" vertex="1">
+          <mxGeometry height="85" width="310" x="260" y="1320" as="geometry" />
+        </mxCell>
+        <mxCell id="n_led" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=0;rounded=0;strokeColor=#333333;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=17;align=center;verticalAlign=middle;spacing=5;" value="Светодиоды&#xa;Индикация режима, PB1–PB3" vertex="1">
+          <mxGeometry height="98" width="330" x="720" y="1320" as="geometry" />
+        </mxCell>
+        <mxCell id="n_driver" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=0;rounded=0;strokeColor=#333333;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Arial;fontSize=17;align=center;verticalAlign=middle;spacing=5;" value="Драйвер и вентилятор" vertex="1">
+          <mxGeometry height="65" width="310" x="260" y="1460" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="n_sens" style="edgeStyle=none;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1;entryX=0.2;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="n_adc" value="">
+          <mxGeometry relative="1" x="0.0015" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="180" />
+              <mxPoint x="140" y="195" />
+              <mxPoint x="193" y="195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="n_pot" style="edgeStyle=none;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1;entryX=0.8;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="n_adc" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="385" y="195" />
+              <mxPoint x="337" y="195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="n_timer" style="edgeStyle=none;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=1;endSize=6;exitX=0;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;dashed=1;" target="n_adc" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="950" y="115" />
+              <mxPoint x="950" y="25" />
+              <mxPoint x="20" y="25" />
+              <mxPoint x="20" y="272.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label2_0" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontColor=#333333;fontSize=15;" value="Запуск преобразования АЦП" vertex="1">
+          <mxGeometry height="22" width="330" x="430" y="2" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="n_timer" style="edgeStyle=none;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1;entryX=0.5208333333;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="n_time" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label3_0" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontColor=#333333;fontSize=15;" value="Отсчёт" vertex="1">
+          <mxGeometry height="24" width="110" x="1098" y="312" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="n_adc" style="edgeStyle=none;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="n_dma" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="n_dma" style="edgeStyle=none;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="n_buf" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="n_buf" style="edgeStyle=none;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=1;endSize=6;exitX=0.25;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="n_temp" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="n_buf" style="edgeStyle=none;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=1;endSize=6;exitX=0.86;exitY=1;entryX=0.25;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="n_set" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="387.4" y="675" />
+              <mxPoint x="560" y="675" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="n_temp" style="edgeStyle=none;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" target="n_ctrl" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="180" y="1205" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="n_set" style="edgeStyle=none;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="n_par" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="n_par" style="edgeStyle=none;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1;entryX=0.5681818182;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="n_ctrl" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="n_btn" style="edgeStyle=none;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1;entryX=0.2058823529;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="n_ext" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="n_tick" style="edgeStyle=none;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1;entryX=0.8088235294;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="n_ext" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label12_0" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontColor=#333333;fontSize=15;" value="Время, мс" vertex="1">
+          <mxGeometry height="24" width="92" x="853" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="n_ext" style="edgeStyle=none;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="n_state" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="n_state" style="edgeStyle=none;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1;entryX=0.75;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="n_set" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="n_state" style="edgeStyle=none;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=1;endSize=6;exitX=0.9;exitY=1;entryX=0.9090909091;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="n_ctrl" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="892" y="1130" />
+              <mxPoint x="800" y="1130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="n_time" style="edgeStyle=none;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" target="n_ctrl" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1090" y="1205" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="n_ctrl" style="edgeStyle=none;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=1;endSize=6;exitX=0.25;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="n_pwm" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="510" y="1285" />
+              <mxPoint x="415" y="1285" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="n_ctrl" style="edgeStyle=none;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=1;endSize=6;exitX=0.75;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="n_led" value="">
+          <mxGeometry relative="1" x="-0.0756" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="1285" />
+              <mxPoint x="885" y="1285" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="n_pwm" style="edgeStyle=none;rounded=0;html=0;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" target="n_driver" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="data_note_0" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Arial;fontSize=20;fontStyle=1;fontColor=#222222;spacing=3;" value="Пояснения к переменным и потокам данных" vertex="1">
+          <mxGeometry height="36" width="1170" x="40" y="1570" as="geometry" />
+        </mxCell>
+        <mxCell id="data_note_1" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#222222;spacing=3;" value="[1] Коды датчика и ручки&#xa;DMA записывает результат измерения на PA0 в adc_values[0], а результат измерения на PA4 — в adc_values[1]." vertex="1">
+          <mxGeometry height="58" width="1170" x="40" y="1612" as="geometry" />
+        </mxCell>
+        <mxCell id="data_note_2" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#222222;spacing=3;" value="[2] Условная температура&#xa;Код датчика пересчитывается в диапазон 0–50 и записывается в temperature. Значение сравнивается с порогами." vertex="1">
+          <mxGeometry height="58" width="1170" x="40" y="1676" as="geometry" />
+        </mxCell>
+        <mxCell id="data_note_3" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#222222;spacing=3;" value="[3] Время для задержки&#xa;Каждые 200 мс увеличивается time_ticks. При применении новой скорости отсчёт сохраняется в last_hot_time.&#xa;Разница отсчётов используется для расчёта задержки снижения скорости." vertex="1">
+          <mxGeometry height="78" width="1170" x="40" y="1740" as="geometry" />
+        </mxCell>
+        <mxCell id="data_note_4" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#222222;spacing=3;" value="[4] Обработка кнопок&#xa;Global_Tick_Count увеличивается каждые 1 мс. last_btn_tick и last_btn_tick_2 хранят время последнего события.&#xa;knopka_nazhata — состояние нажатия SB1, nachalo_nazhatiya — начало, vremy_nazhatiya — длительность." vertex="1">
+          <mxGeometry height="78" width="1170" x="40" y="1824" as="geometry" />
+        </mxCell>
+        <mxCell id="data_note_5" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#222222;spacing=3;" value="[5] Режим и настройка&#xa;SB1 изменяет current_mode или switch_state. SB2 выбирает параметр (current_peremen).&#xa;podhvat разрешает настройку после достижения ручкой сохранённого значения." vertex="1">
+          <mxGeometry height="78" width="1170" x="40" y="1908" as="geometry" />
+        </mxCell>
+        <mxCell id="data_note_6" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#222222;spacing=3;" value="[6] Параметры структуры LAB1 (начальные значения)&#xa;Пороги 22, 26, 32: temperature_min, temperature_mid, temperature_max.&#xa;Задержка 25 отсчётов по 200 мс (5 с): Zaderzha_pered_zamdleniyem. Постоянный ШИМ 750: fixed_PWM.&#xa;Экономичный ШИМ 670: Min_skorost_mode_3. PWM_mode = 0 при запуске; далее хранит расчётное задание режима 1." vertex="1">
+          <mxGeometry height="98" width="1170" x="40" y="1992" as="geometry" />
+        </mxCell>
+        <mxCell id="data_note_7" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#222222;spacing=3;" value="[7] Управление вентилятором&#xa;Границы скорости: speed_min и speed_max. Задание ШИМ записывается в TIM3-&gt;CCR1.&#xa;При разрешённой работе значение также копируется в Proverka_zaderzhki для отладки." vertex="1">
+          <mxGeometry height="78" width="1170" x="40" y="2096" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
