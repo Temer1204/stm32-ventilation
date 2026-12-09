@@ -1,0 +1,84 @@
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram name="Конечный автомат" id="page-1">
+    <mxGraphModel dx="1182" dy="786" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1060" pageHeight="880" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="initial" parent="1" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#111111;strokeColor=#222222;fillColor=#ffffff;strokeWidth=1.5;shape=ellipse;fillColor=#111111;" value="" vertex="1">
+          <mxGeometry height="12" width="12" x="194" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="s00" parent="1" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#111111;strokeColor=#222222;fillColor=#ffffff;strokeWidth=1.5;rounded=1;arcSize=16;" value="Вентилятор разрешён&#xa;Режим 1 · Автоматический" vertex="1">
+          <mxGeometry height="80" width="242" x="79" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="s01" parent="1" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#111111;strokeColor=#222222;fillColor=#ffffff;strokeWidth=1.5;rounded=1;arcSize=16;" value="Вентилятор разрешён&#xa;Режим постоянной скорости" vertex="1">
+          <mxGeometry height="80" width="242" x="409" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="s00" style="edgeStyle=segmentEdgeStyle;rounded=0;curved=0;html=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=15;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;endFill=1;startFill=1;endArrow=block;" target="s01" value="u1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s02" parent="1" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#111111;strokeColor=#222222;fillColor=#ffffff;strokeWidth=1.5;rounded=1;arcSize=16;" value="Вентилятор разрешён&#xa;Режим 3 · Экономичный" vertex="1">
+          <mxGeometry height="80" width="242" x="739" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="s01" style="edgeStyle=segmentEdgeStyle;rounded=0;curved=0;html=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=15;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;endFill=1;startFill=1;endArrow=block;" target="s02" value="u1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s10" parent="1" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#111111;strokeColor=#222222;fillColor=#ffffff;strokeWidth=1.5;rounded=1;arcSize=16;" value=" Вентилятор выключен&#xa;" vertex="1">
+          <mxGeometry height="80" width="242" x="79" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="s11" parent="1" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#111111;strokeColor=#222222;fillColor=#ffffff;strokeWidth=1.5;rounded=1;arcSize=16;" value=" Вентилятор выключен&#xa;" vertex="1">
+          <mxGeometry height="80" width="242" x="409" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="s12" parent="1" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#111111;strokeColor=#222222;fillColor=#ffffff;strokeWidth=1.5;rounded=1;arcSize=16;" value="Вентилятор выключен&#xa;" vertex="1">
+          <mxGeometry height="80" width="242" x="739" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="initial" style="edgeStyle=segmentEdgeStyle;rounded=0;curved=0;html=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endFill=1;startFill=1;endArrow=block;" target="s00" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="s00" style="edgeStyle=segmentEdgeStyle;rounded=0;curved=0;html=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endFill=1;startFill=1;endArrow=block;startArrow=block;" target="s10" value="u2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="s00" style="edgeStyle=segmentEdgeStyle;rounded=0;curved=0;html=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.63;exitY=1;entryX=0.89;entryY=1;exitPerimeter=0;entryPerimeter=0;endFill=1;startFill=1;endArrow=block;" target="s00" value="u3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="231.46" y="345" />
+              <mxPoint x="294.38" y="345" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="s01" style="edgeStyle=segmentEdgeStyle;rounded=0;curved=0;html=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endFill=1;startFill=1;endArrow=block;startArrow=block;" target="s11" value="u2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="s01" style="edgeStyle=segmentEdgeStyle;rounded=0;curved=0;html=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.63;exitY=1;entryX=0.89;entryY=1;exitPerimeter=0;entryPerimeter=0;endFill=1;startFill=1;endArrow=block;" target="s01" value="u3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="561.46" y="345" />
+              <mxPoint x="624.38" y="345" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="s02" style="edgeStyle=segmentEdgeStyle;rounded=0;curved=0;html=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endFill=1;startFill=1;endArrow=block;startArrow=block;" target="s12" value="u2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="s02" style="edgeStyle=segmentEdgeStyle;rounded=0;curved=0;html=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.63;exitY=1;entryX=0.89;entryY=1;exitPerimeter=0;entryPerimeter=0;endFill=1;startFill=1;endArrow=block;" target="s02" value="u3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="891.46" y="345" />
+              <mxPoint x="954.38" y="345" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="s02" style="edgeStyle=segmentEdgeStyle;rounded=0;curved=0;html=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.7;exitY=0;entryX=0.7;entryY=0;exitPerimeter=0;entryPerimeter=0;endFill=1;startFill=1;endArrow=block;" target="s00" value="u1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="908.4" y="77" />
+              <mxPoint x="248.4" y="77" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend" parent="1" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#111111;strokeColor=#222222;fillColor=#ffffff;strokeWidth=1.5;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=15;spacing=4;" value="Обозначения переходов&#xa;u1 — нажатие SB1: до 1 с включительно. Перейти к следующему режиму и сбросить выбор настройки.&#xa;u2 — нажатие SB1: дольше 1 с. Разрешить или запретить работу вентилятора, сохранив режим.&#xa;u3 — нажатие SB2. Выбрать настройку и дождаться, пока ручка дойдёт до её сохранённого значения." vertex="1">
+          <mxGeometry height="142" width="930" x="65" y="674" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
