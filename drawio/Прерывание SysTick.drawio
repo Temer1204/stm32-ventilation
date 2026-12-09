@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="app.diagrams.net" type="device" compressed="false">
+  <diagram name="Прерывание системного таймера" id="page-1">
+    <mxGraphModel grid="1" gridSize="10" guides="1" arrows="1" page="1" pageScale="1" pageWidth="840" pageHeight="1190" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="header" vertex="1" parent="1" value="Прерывание системного таймера" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#111111;strokeColor=#222222;fillColor=#ffffff;strokeWidth=1.5;shape=process;size=0.08;">
+          <mxGeometry x="240.0" y="24.0" width="360" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="start" vertex="1" parent="1" value="Начало" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#111111;strokeColor=#222222;fillColor=#ffffff;strokeWidth=1.5;rounded=1;arcSize=100;absoluteArcSize=0;">
+          <mxGeometry x="330.0" y="108.0" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" source="header" target="start" parent="1" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;curved=0;html=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endFill=1;startFill=1;endArrow=block;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s0" vertex="1" parent="1" value="Увеличить счётчик времени на 1 мс" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#111111;strokeColor=#222222;fillColor=#ffffff;strokeWidth=1.5;">
+          <mxGeometry x="210.0" y="188.0" width="420" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="end" vertex="1" parent="1" value="Конец" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#111111;strokeColor=#222222;fillColor=#ffffff;strokeWidth=1.5;rounded=1;arcSize=100;absoluteArcSize=0;">
+          <mxGeometry x="330.0" y="290.0" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" source="start" target="s0" parent="1" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;curved=0;html=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endFill=1;startFill=1;endArrow=block;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" source="s0" target="end" parent="1" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;curved=0;html=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endFill=1;startFill=1;endArrow=block;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
