@@ -16,7 +16,7 @@
                 "_UNICODE",
                 "STM32F429xx"
             ],
-            "compilerPath": "C:/Tools/SysGCC/bin/arm-none-eabi-gcc.exe",
+            "compilerPath": "arm-none-eabi-gcc",
             "cStandard": "c17",
             "cppStandard": "c++17",
             "intelliSenseMode": "gcc-arm",
