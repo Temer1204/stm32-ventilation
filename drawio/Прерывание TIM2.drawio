@@ -1,0 +1,48 @@
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram name="Прерывание таймера измерений" id="page-4">
+    <mxGraphModel dx="910" dy="605" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="840" pageHeight="1190" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="header" parent="1" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#111111;strokeColor=#222222;fillColor=#ffffff;strokeWidth=1.5;shape=process;size=0.08;" value="Прерывание таймера измерений" vertex="1">
+          <mxGeometry height="48" width="360" x="130" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="1" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#111111;strokeColor=#222222;fillColor=#ffffff;strokeWidth=1.5;rounded=1;arcSize=100;absoluteArcSize=0;" value="Начало" vertex="1">
+          <mxGeometry height="44" width="180" x="220" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="header" style="edgeStyle=segmentEdgeStyle;rounded=0;curved=0;html=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endFill=1;startFill=1;endArrow=block;" target="start" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pending" parent="1" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#111111;strokeColor=#222222;fillColor=#ffffff;strokeWidth=1.5;shape=rhombus;spacing=0;" value="Истёк интервал&#xa;таймера?" vertex="1">
+          <mxGeometry height="100" width="300" x="160" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="update" parent="1" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#111111;strokeColor=#222222;fillColor=#ffffff;strokeWidth=1.5;" value="Снять отметку о событии&#xa;Добавить один отсчёт по 200 мс" vertex="1">
+          <mxGeometry height="60" width="310" x="155" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="end" parent="1" style="html=0;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#111111;strokeColor=#222222;fillColor=#ffffff;strokeWidth=1.5;rounded=1;arcSize=100;absoluteArcSize=0;" value="Конец" vertex="1">
+          <mxGeometry height="44" width="180" x="220" y="523" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="start" style="edgeStyle=segmentEdgeStyle;rounded=0;curved=0;html=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endFill=1;startFill=1;endArrow=block;" target="pending" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="pending" style="edgeStyle=segmentEdgeStyle;rounded=0;curved=0;html=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endFill=1;startFill=1;endArrow=block;" target="update" value="Да">
+          <mxGeometry relative="1" x="-0.6129" y="-30" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="update" style="edgeStyle=segmentEdgeStyle;rounded=0;curved=0;html=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=15;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endFill=1;startFill=1;endArrow=block;" target="end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="pending" style="edgeStyle=segmentEdgeStyle;rounded=0;curved=0;html=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=15;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;endFill=1;startFill=1;endArrow=block;" target="end" value="Нет">
+          <mxGeometry relative="1" x="-0.9659" y="28" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="580" y="258" />
+              <mxPoint x="580" y="545" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
